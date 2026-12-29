@@ -3,10 +3,10 @@
 Solver scripts for the challenges covered in our writeups, grouped by category, one folder per challenge.
 
 - [Cryptography](Cryptography/) (13)
-- [Forensics](Forensics/) (14)
+- [Forensics](Forensics/) (17)
 - [Hardware](Hardware/) (4)
-- [Miscellaneous](Miscellaneous/) (8)
-- [OSINT](OSINT/) (6)
+- [Miscellaneous](Miscellaneous/) (9)
+- [OSINT](OSINT/) (7)
 - [Pwn](Pwn/) (2)
 - [Reverse Engineering](Reverse-Engineering/) (7)
 - [Steganography](Steganography/) (8)

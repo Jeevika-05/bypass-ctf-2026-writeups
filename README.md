@@ -2,7 +2,7 @@
 
 Solver scripts for the challenges covered in our writeups, grouped by category, one folder per challenge.
 
-- [Cryptography](Cryptography/) (15)
+- [Cryptography](Cryptography/) (16)
 - [Forensics](Forensics/) (17)
 - [Hardware](Hardware/) (4)
 - [Miscellaneous](Miscellaneous/) (9)

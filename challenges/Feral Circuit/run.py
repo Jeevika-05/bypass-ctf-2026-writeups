@@ -1,0 +1,22 @@
+import sys, importlib, json, os, base64
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'solvers'))
+from common import *
+# usage: run.py N  -> decrypt record N using answers file answers/(N-1).txt (or dispatch for N=1), list tasks / solve with registry
+N=int(sys.argv[1])
+os.makedirs(os.path.join(ROOT,'answers'),exist_ok=True)
+prev=open(os.path.join(ROOT,'work/dispatch.bin'),'rb').read() if N==1 else open(os.path.join(ROOT,'answers/%d.txt'%(N-1)),'rb').read()
+pt=decrypt(N,prev,recs()[N-1])
+ts=tasks(pt)
+REG={'Circular Multiplication':'s_circular','Ghost Instrument: Coupled Sensors':'s_ghostinst','Single-Pass Itinerary':'s_itinerary','Archive of Echoes: Broken Directory':'s_brokendir','Resonance Kernel':'s_kernel','Projection Calc':'s_projection','Latent Channel':'s_latent','Hidden Dendrite':'s_dendrite','Parity Cathedral: Twin Choirs':'s_cathedral','Blackout Timetable':'s_timetable','Triangular Function':'s_triangular','Nonlinear Parity':'s_nonlinear','Coupled Placement':'s_placement','Frozen Recurrence':'s_recurrence','Packed Oracle':'s_packed_oracle','Halfword Machine':'s_halfword','Predicate Machine':'s_predicate','Quadrature Watermark':'s_quadrature','Interference Spectrum':'s_interference','Factory Interlock':'s_jobshop','Fragmented Seating':'s_seating','Eight-Lane Stegogram':'s_stegogram','Postfix Scriptorium':'s_postfix','Rational Refraction':'s_rational','Split Codeword':'s_splitcode','Projective Alphabet':'s_projective','Fractional Press':'s_press','Threefold Budget':'s_budget','Mosaic of Salt: Damaged Tesserae':'s_mosaic','Last Logbook: Anonymous Media':'s_logbook','Physical Instruction Bus':'s_physbus','Textile Codec':'s_textile','State Echo':'s_mealy','Masked Parity Volume':'s_parityvol','Sheared Codebook':'s_sheared','Serial Operators':'s_serialops','State Bus':'s_statebus','Reversible Loom':'s_loom','Noncommuting Operations':'s_noncomm','Spectrum Card':'s_spectrum','Column Cipher':'s_colcipher','Balanced Severance':'s_bisect','Interaction Ghost':'s_ghost','Unwritten Parities':'s_parities','Network Projection':'s_network','Matching Vault':'s_matching','Unglossed Register':'s_unglossed','Prism Matrix':'s_prism','Feedback Alphabet':'s_feedback','Sable Grammar: Fractured Dialects':'s_sable','Causal Order':'s_causal','Phase Mesh':'s_phase','Red Dispatch: Shared Rig':'s_dispatch','Parity-Coupled Permutation':'s_parityperm','Clockwork Oracle: Scrambled Register Bus':'s_clockwork','Field of Mirrors':'s_mirrors','Sequence Alignment':'s_align','Mixed Radix':'s_mixedradix','Scarred Inscription':'s_scarred','Rotated Bit Bus':'s_rotbus','Cipher Cages':'s_cages','Twofold Inventory':'s_inventory','Trellis Echo':'s_trellis','Ivory Mosaic: Missing Runs':'s_nonogram','Integer Lifts':'s_lifts','Exponent Ledger':'s_expledger','Binary Lattice':'s_binlattice','Black Pendulum: Phantom Clock':'s_pendulum','Root Register':'s_rootreg','Serpentine Film':'s_serpentine','Adjacent Powers':'s_adjpow','Broken Telegraph: Lost Codebook':'s_telegraph','Polyform Foundry':'s_foundry','Copper Ledger: Split Settlement':'s_ledger','Reservoir Relay':'s_flow','Relative Datum':'s_datum','Residue Chronicle':'s_residue','Glass Orchard: False Plates':'s_plates','Stripe Morgue':'s_morgue','Subset Transcript':'s_subset','Trajectory Forge':'s_trajectory','Two Half-Rounds':'s_halfrounds','Overlapping Export':'s_overlap','Locked Circuit: Clockwork Labyrinth':'s_labyrinth','Extension Field Bus':'s_gf256','Numbered Shares':'s_shares','Carry Cipher':'s_carrycipher','Phantom Choir: Detuned Pilot':'s_choir','Drift Register':'s_clockdrift','Weighted Syntax':'s_syntax','Composite Register':'s_compaffine','Congruence Matrix':'s_congruence','Feedback Cell':'s_feedbackcell','Quiet Carrier: Overlapping Frames':'s_carrier'}
+ans=[]
+for spec,data in ts:
+    title=spec.split('\n')[0]
+    print('TASK:',title)
+    mod=REG.get(title)
+    if not mod or not os.path.exists(os.path.join(ROOT,'solvers',mod+'.py')):
+        print(spec); print(json.dumps(data)[:1500]); ans=None; continue
+    a=importlib.import_module(mod).solve({x['name']:(x['json'] if 'json' in x else base64.b64decode(x['base64'])) for x in data} if len(data)>1 else data[0]['json'])
+    print('  ->',a[:200]); 
+    if ans is not None: ans.append(a)
+if ans is not None and len(ans)==len(ts):
+    open(os.path.join(ROOT,'answers/%d.txt'%N),'w',newline='').write('\n'.join(ans)); print('saved answers',N)

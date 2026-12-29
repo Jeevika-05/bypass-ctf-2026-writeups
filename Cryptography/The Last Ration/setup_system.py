@@ -1,10 +1,11 @@
+import os
 #!/usr/bin/env python3
 """Build the joint linear system over 88 unknown 2-byte words (176 byte vars).
 Reads work/quarantine_receipts.json + work/matching.json, writes work/system.json
 and prints lattice statistics (target norm vs Gaussian heuristic).
 """
 import json, math
-BASE = r"D:\Kali  shared\bypass-ctf\challenges\The Last Ration\work"
+BASE = os.path.dirname(os.path.abspath(__file__))
 
 def build_system(data, matching, verbose=True):
     dispatchers = data["dispatchers"]
@@ -88,9 +89,9 @@ def stats(sysd):
 
 if __name__ == "__main__":
     import sys
-    inp = sys.argv[1] if len(sys.argv) > 1 else BASE + r"\quarantine_receipts.json"
-    mpath = sys.argv[2] if len(sys.argv) > 2 else BASE + r"\matching.json"
-    outp = sys.argv[3] if len(sys.argv) > 3 else BASE + r"\system.json"
+    inp = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, "quarantine_receipts.json")
+    mpath = sys.argv[2] if len(sys.argv) > 2 else os.path.join(BASE, "matching.json")
+    outp = sys.argv[3] if len(sys.argv) > 3 else os.path.join(BASE, "system.json")
     data = json.load(open(inp))
     matching = json.load(open(mpath))
     sysd = build_system(data, matching)

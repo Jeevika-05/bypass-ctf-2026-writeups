@@ -1,5 +1,6 @@
+import os
 import json, collections
-p = r"D:\Kali  shared\bypass-ctf\challenges\The Last Ration\work\quarantine_receipts.json"
+p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "quarantine_receipts.json")
 d = json.load(open(p))
 print("top keys:", list(d.keys()))
 print("transmission:", {k: (v[:32]+'...' if len(v)>32 else v) for k,v in d["transmission"].items()})

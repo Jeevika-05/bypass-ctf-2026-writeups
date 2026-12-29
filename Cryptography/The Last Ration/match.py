@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Match shared dispatcher tickets via the projective (Mobius) invariant.
 Usage: python match.py [receipts.json] [matching.json]
@@ -6,7 +7,7 @@ Saves mapping from dispatcher0 core indices (sorted by alias) to dispatcher1/2.
 import json, itertools, time, sys
 
 P = 2147483647  # TAG_FIELD (2^31 - 1)
-BASE = r"D:\Kali  shared\bypass-ctf\challenges\The Last Ration\work"
+BASE = os.path.dirname(os.path.abspath(__file__))
 
 def make_transform(a, b, c, A, B, C):
     """Mobius map sending (a,b,c) -> (A,B,C) over F_P."""
@@ -59,8 +60,8 @@ def find_transform(S0, S1):
     raise RuntimeError("no transform found")
 
 def main():
-    inp = sys.argv[1] if len(sys.argv) > 1 else BASE + r"\quarantine_receipts.json"
-    outp = sys.argv[2] if len(sys.argv) > 2 else BASE + r"\matching.json"
+    inp = sys.argv[1] if len(sys.argv) > 1 else os.path.join(BASE, "quarantine_receipts.json")
+    outp = sys.argv[2] if len(sys.argv) > 2 else os.path.join(BASE, "matching.json")
     d = json.load(open(inp))
     sets = [disp["tickets"] for disp in d["dispatchers"]]
     maps = {}

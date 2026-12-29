@@ -1,18 +1,28 @@
+import os, glob as _glob
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = _HERE
+while not os.path.isfile(os.path.join(_REPO, "README.md")) and os.path.dirname(_REPO) != _REPO:
+    _REPO = os.path.dirname(_REPO)
+def _ch(rel):
+    """Path inside another challenge folder of this repo (<Category>/<challenge>/...)."""
+    name, _, rest = rel.partition("/")
+    hit = _glob.glob(os.path.join(_REPO, "*", name))
+    return os.path.join(hit[0] if hit else os.path.join(_REPO, name), *rest.split("/"))
 import sys, os, json, importlib.util, importlib, base64, re, traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 import wchain
 
-SOLVERS_PATH = "/media/sf_Kali__shared/bypass-ctf/challenges/Aster Meridian/solvers.py"
+SOLVERS_PATH = _ch("Aster Meridian/solvers.py")
 spec = importlib.util.spec_from_file_location("am_solvers", SOLVERS_PATH)
 am_solvers = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(am_solvers)
 SOLVERS = am_solvers.SOLVERS
 print("loaded", len(SOLVERS), "Aster Meridian solvers")
 
-FC_DIR = "/media/sf_Kali__shared/bypass-ctf/challenges/Feral Circuit/solvers"
+FC_DIR = _ch("Feral Circuit/solvers")
 sys.path.insert(0, FC_DIR)
-fc_src = open("/media/sf_Kali__shared/bypass-ctf/challenges/Feral Circuit/run.py").read()
+fc_src = open(_ch("Feral Circuit/run.py")).read()
 m = re.search(r"REG\s*=\s*\{.*?\}", fc_src, re.S)
 FC_REG = eval(m.group(0).split('=', 1)[1], {})
 print("loaded", len(FC_REG), "Feral Circuit solver mappings")

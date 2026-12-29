@@ -1,3 +1,4 @@
+import os
 #!/usr/bin/env python3
 """Submit a candidate dungeon (x, z) coordinate to The Hidden Dungeon API.
 usage: submit.py <x> <z>
@@ -8,7 +9,7 @@ import json
 import subprocess
 import sys
 
-HERE = "/media/sf_Kali__shared/bypass-ctf/challenges/The Hidden Dungeon"
+HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = "http://20.207.193.56:8787"
 
 with open(f"{HERE}/work/challenge.json") as f:

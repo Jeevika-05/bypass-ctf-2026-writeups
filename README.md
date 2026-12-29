@@ -7,7 +7,7 @@ Solver scripts for the challenges covered in our writeups, grouped by category, 
 - [Hardware](Hardware/) (4)
 - [Miscellaneous](Miscellaneous/) (9)
 - [OSINT](OSINT/) (7)
-- [Pwn](Pwn/) (2)
+- [Pwn](Pwn/) (3)
 - [Reverse Engineering](Reverse-Engineering/) (7)
 - [Steganography](Steganography/) (8)
 
